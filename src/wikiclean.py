@@ -1,6 +1,6 @@
 """Raw wikitext русской Википедии -> чистый текст с разделами, инфобокс, категории.
 
-Только стандартная библиотека. Порядок обработки:
+Сделал через стандартную библиотеку. Как пример на который смотрел - парсер: mwparserfromhell Порядок обработки:
 <math>/<nowiki> -> сноски и комментарии -> шаблоны -> вики-ссылки ->
 таблицы -> внешние ссылки, HTML, оформление -> Unicode и пробелы -> разделы. Ужас как тут много всего
 """
@@ -93,7 +93,7 @@ MAGIC_FUNCTIONS = {'formatnum', 'lc', 'uc', 'lcfirst', 'ucfirst'}  # {{formatnum
 class Page:
     """Что собирается по ходу очистки одной статьи."""
     lead_end: int = 0
-    kept: list = field(default_factory=list)          # защищённые фрагменты <math> и т. п.
+    kept: list = field(default_factory=list)          #  фрагменты <math> и т. п.
     infobox: dict | None = None
     categories: list = field(default_factory=list)
     disambiguation: bool = False
