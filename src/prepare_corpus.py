@@ -1,4 +1,4 @@
-"""Очистка корпуса: data/raw/articles/articles_raw_1000.jsonl -> data/processed/articles_cleaned.jsonl
+"""Очистка корпуса: из data/raw/articles/articles_raw_1000.jsonl к -> data/processed/articles_cleaned.jsonl
 
     python3 src/prepare_corpus.py [input] [output]
 """

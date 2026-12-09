@@ -1,4 +1,4 @@
-"""Статистика сырого и очищенного корпусов (цифры для reports/analysis.md).
+"""Статистика сырого и очищенного корпусов.
 
     python3 src/analyze.py
 """
@@ -64,7 +64,7 @@ def describe_raw(raw):
     print(f"- записей: {len(raw)}, поля: {sorted(Counter(k for r in raw for k in r))}")
     print(f"- уникальных page_id: {len({r['page_id'] for r in raw})}, заголовков: {len({r['title'] for r in raw})}")
     print(f"- пустых текстов: {sum(not t.strip() for t in texts)}, "
-          f"редиректов: {sum(bool(re.match(r'#(REDIRECT|перенаправление)', t, re.I)) for t in texts)}, "
+          f"редиректов: {sum(bool(re.match(r'#(REDIRECT|перенаправление)', t, re.IGNORECASE)) for t in texts)}, "
           f"дублей текста: {len(texts) - len(set(texts))}")
     ts = sorted(r['revision_timestamp'] for r in raw)
     print(f'- ревизии: {ts[0]} … {ts[-1]}')
@@ -72,7 +72,7 @@ def describe_raw(raw):
 
     rows = []
     for name, pattern in RAW_PATTERNS.items():
-        rx = re.compile(pattern, re.M)
+        rx = re.compile(pattern, re.MULTILINE)
         rows.append((name, sum(bool(rx.search(t)) for t in texts), sum(len(rx.findall(t)) for t in texts)))
     print(table(rows, ['элемент', 'статей', 'вхождений']), '\n')
 
@@ -82,7 +82,7 @@ def describe_raw(raw):
     print(f'Разных шаблонов: {len(names)}. Самые частые (по числу статей):\n')
     print(', '.join(f'{n} ({c})' for n, c in names.most_common(40)), '\n')
 
-    headings = Counter(m.group(1) for t in texts for m in re.finditer(r'^==+\s*(.*?)\s*==+\s*$', t, re.M))
+    headings = Counter(m.group(1) for t in texts for m in re.finditer(r'^==+\s*(.*?)\s*==+\s*$', t, re.MULTILINE))
     print('Частые заголовки разделов:', ', '.join(f'{h} ({c})' for h, c in headings.most_common(15)), '\n')
 
 
@@ -103,7 +103,7 @@ def describe_clean(raw, clean):
 
     rows = []
     for name, pattern in LEFTOVERS.items():
-        rx = re.compile(pattern, re.M)
+        rx = re.compile(pattern, re.MULTILINE)
         rows.append((name, sum(bool(rx.search(c['text'])) for c in clean)))
     print('Остатки разметки в итоговом text (число статей):\n')
     print(table(rows, ['что ищем', 'статей']), '\n')
